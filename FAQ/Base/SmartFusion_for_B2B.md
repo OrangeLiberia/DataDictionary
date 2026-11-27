@@ -40,27 +40,23 @@ WITH B2B_Subscribers AS (
     FROM [TIMM.MEDI].[TIMM_Report].[dbo].[tbc_V9CampaignsBundleDR]
     WHERE SubsType LIKE '%B2B%'
 )
-SELECT DISTINCT
-    T.MSISDN AS MobileNumber,
+SELECT DISTINCT 
+    T.MSISDN AS MobileNumber, 
     B.SubsType AS SubscriberType,
-    T.BundleID AS BundleID,
-    A.Name AS BundleName,
-    T.Event_Date AS PurchaseDate,
-    T.BundleCost AS PurchaseAmount,
+    T.BundleID AS BundleID, 
+    A.GlobalName AS GlobalName,
+    A.Name AS BundleName, 
+    T.Event_Date AS PurchaseDate, 
+    T.BundleCost AS PurchaseAmount, 
     T.Expiration_Date AS ExpirationDate
-FROM [TIMM_Report].[dbo].[tbc_V9CampaignsBundleDR] T
-INNER JOIN [TIMM_Report].[dbo].[tbc_BundleID] A
-    ON T.BundleID = A.BundleID
+FROM [TIMM_Report].[dbo].[tbc_V9CampaignsBundleDR] T 
+INNER JOIN [TIMM_Report].[dbo].[tbc_BundleID] A 
+    ON T.BundleID = A.BundleID 
 INNER JOIN B2B_Subscribers B
     ON T.MSISDN = B.MSISDN
-WHERE T.BundleID IN (
-    4000141, 4000142, 4000149, 4000150, 4000348, 4000349,
-    4000207, 4000205, 4000208, 4000209, 4000206, 10065,
-    10066, 10067, 10068, 10078, 10079, 10080, 10081,
-    10082, 10399, 10404
-)
-AND T.Expiration_Date <= DATEADD(MONTH, -2, GETDATE())
-AND T.Event_Date >= DATEADD(MONTH, -6, GETDATE())
+WHERE A.GlobalName LIKE '%Fusion%'
+AND T.Expiration_Date <= DATEADD(MONTH, -2, GETDATE()) 
+AND T.Event_Date >= DATEADD(MONTH, -6, GETDATE()) 
 ORDER BY T.Expiration_Date DESC;
 ```
 

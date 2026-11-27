@@ -182,5 +182,5 @@ confirming the business rule.
 ------------------------------------------------------------------------
 
 **Document:** SmartFusion for B2B --- SQL Report Specification\
-**Technology:** Microsoft SQL Server (T-SQL)\
+**Author:** James Anointed Morgan Jr.\
 **Date logic:** Relative to query execution date (`GETDATE()`)
